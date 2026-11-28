@@ -11,15 +11,7 @@ version = "0.4.2"
 intellij {
     version.set("IC-2023.1.1")
 
-    plugins.set(
-        listOf(
-            "PythonCore:231.8770.65",
-            "org.intellij.scala:2023.1.16",
-            "com.intellij.java",
-            "org.jetbrains.kotlin",
-            "org.rust.lang:0.4.193.5352-231",
-        ),
-    )
+    plugins.set(listOf("PythonCore:231.8770.65"))
 
     updateSinceUntilBuild.set(false)
 }
