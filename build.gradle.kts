@@ -20,15 +20,15 @@ repositories {
 
 dependencies {
     intellijPlatform {
-        intellijIdeaCommunity("2024.3.7")
-        plugin("PythonCore", "243.28141.18")
+        intellijIdea("2025.3.6.3")
+        plugin("PythonCore", "253.33813.120")
     }
 }
 
 intellijPlatform {
     pluginConfiguration {
         ideaVersion {
-            sinceBuild = "243"
+            sinceBuild = "253"
             untilBuild = provider { null }
         }
     }
@@ -46,9 +46,8 @@ intellijPlatform {
 
 kotlin {
     compilerOptions {
-        apiVersion = KotlinVersion.KOTLIN_2_0
+        apiVersion = KotlinVersion.KOTLIN_2_2
         allWarningsAsErrors = true
-        freeCompilerArgs.add("-Xsuppress-version-warnings")
     }
 }
 
