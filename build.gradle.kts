@@ -1,4 +1,3 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
@@ -21,15 +20,15 @@ repositories {
 
 dependencies {
     intellijPlatform {
-        intellijIdeaCommunity("2023.3.8")
-        plugin("PythonCore", "233.14808.12")
+        intellijIdeaCommunity("2024.3.7")
+        plugin("PythonCore", "243.28141.18")
     }
 }
 
 intellijPlatform {
     pluginConfiguration {
         ideaVersion {
-            sinceBuild = "233"
+            sinceBuild = "243"
             untilBuild = provider { null }
         }
     }
@@ -45,14 +44,9 @@ intellijPlatform {
     }
 }
 
-java {
-    sourceCompatibility = JavaVersion.VERSION_17
-}
-
 kotlin {
     compilerOptions {
-        jvmTarget = JvmTarget.JVM_17
-        apiVersion = KotlinVersion.KOTLIN_1_9
+        apiVersion = KotlinVersion.KOTLIN_2_0
         allWarningsAsErrors = true
     }
 }
