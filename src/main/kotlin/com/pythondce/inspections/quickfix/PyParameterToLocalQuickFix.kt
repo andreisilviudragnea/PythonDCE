@@ -12,17 +12,19 @@ import com.jetbrains.python.psi.PyParameter
 import com.jetbrains.python.refactoring.PyPsiRefactoringUtil.addElementToStatementList
 import com.pythondce.util.PythonDCEBundle
 
-class PyParameterToLocalQuickFix(private val parameterName: String, private val constant: String) : LocalQuickFix {
+class PyParameterToLocalQuickFix(
+    private val parameterName: String,
+    private val constant: String,
+) : LocalQuickFix {
     override fun getFamilyName(): String = PythonDCEBundle.message("inspection.same.parameter.fix.family.name")
 
-    override fun getName(): String {
-        return AbstractBundle.message(
+    override fun getName(): String =
+        AbstractBundle.message(
             PythonDCEBundle.bundle,
             "inspection.same.parameter.fix.name",
             parameterName,
             constant,
         )
-    }
 
     override fun applyFix(
         project: Project,

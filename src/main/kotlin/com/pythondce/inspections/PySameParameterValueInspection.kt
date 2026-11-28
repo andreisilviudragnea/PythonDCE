@@ -28,7 +28,8 @@ class PySameParameterValueInspection : PyInspection() {
             override fun visitPyFunction(node: PyFunction) {
                 val parametersToArgumentValues: MutableMap<PyCallableParameter, MutableSet<String>> = HashMap()
                 for (call in node.calls()) {
-                    call.multiMapArguments(resolveContext)
+                    call
+                        .multiMapArguments(resolveContext)
                         .map { pyArgumentsMapping -> pyArgumentsMapping.mappedParameters.entries }
                         .forEach { entries ->
                             entries.forEach { entry ->

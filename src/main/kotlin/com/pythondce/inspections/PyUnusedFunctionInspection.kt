@@ -19,7 +19,9 @@ import javax.swing.JComponent
 
 private fun PyFunction.hasAtLeastOneUsage(): Boolean =
     hasOneUsage() ||
-        PySuperMethodsSearch.search(this, true, TypeEvalContext.userInitiated(project, null)).findAll()
+        PySuperMethodsSearch
+            .search(this, true, TypeEvalContext.userInitiated(project, null))
+            .findAll()
             .any { it is PyFunction && it.hasOneUsage() }
 
 class PyUnusedFunctionInspection : PyInspection() {

@@ -15,7 +15,8 @@ internal fun PsiElement.usages(): Collection<PsiReference> = ReferencesSearch.se
 
 internal fun PyTargetExpression.isClassAssignment(): Boolean =
     parent is PyAssignmentStatement &&
-        parent.parent is PyStatementList && parent.parent.parent is PyClass
+        parent.parent is PyStatementList &&
+        parent.parent.parent is PyClass
 
 internal fun PsiReference.isUnqualifiedReferenceExpressionInMethodBlock(): Boolean {
     val referenceExpression = element as? PyReferenceExpression ?: return false
@@ -32,9 +33,8 @@ internal fun PyTargetExpression.filterOutUnqualifiedReferencesToNameDefinedInCla
     return references.filterNot { it.isUnqualifiedReferenceExpressionInMethodBlock() }
 }
 
-internal fun PyTargetExpression.usages(): Collection<PsiReference> {
-    return filterOutUnqualifiedReferencesToNameDefinedInClassBlockFromMethodBlocks((this as PsiElement).usages())
-}
+internal fun PyTargetExpression.usages(): Collection<PsiReference> =
+    filterOutUnqualifiedReferencesToNameDefinedInClassBlockFromMethodBlocks((this as PsiElement).usages())
 
 internal fun PsiElement.numberOfUsages() = usages().size
 
